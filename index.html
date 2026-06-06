@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <title>
+            Palindrome Checker App by Kamal Sir
+        </title>
+
+        <style>
+            * { font-size: 40px; text-align: center; font-family: Courier; }
+
+            .fc {
+                border: solid;
+                padding: 1%;
+                width: 60%;
+                margin: auto;
+                border-radius: 30px;
+                background-color: gainsboro;
+            }
+
+            body { background-color: mintcream; }
+        </style>
+
+        <script>
+            function check(event)
+            {
+                event.preventDefault();
+
+                let string = document.getElementById("id_string");
+                let msg = document.getElementById("id_msg");
+
+                if (string.value === "")
+                {
+                    alert("string shud not be empty");
+                    msg.textContent = "";
+                    string.focus();
+                    return;
+                }
+
+                if (string.value.trim() === "")
+                {
+                    alert("string shud not be blank spaces");
+                    string.value = "";
+                    msg.textContent = "";
+                    string.focus();
+                    return;
+                }
+
+                let org = string.value;
+                let rev = org.split("").reverse().join("");
+
+                if (org === rev)
+                    msg.textContent = "string is a palindrome";
+                else
+                    msg.textContent = "string is not a palindrome";
+            }
+        </script>
+    </head>
+
+    <body>
+        <h1> Palindrome Checker App by Kamal Sir </h1>
+
+        <div class="fc">
+            <form onsubmit="check(event)">
+                <input type="text" id="id_string"
+                       placeholder="Enter String" />
+                <br/><br/>
+
+                <input type="submit"
+                       value="Check For Palindrome" />
+            </form>
+
+            <h2 id="id_msg"></h2>
+        </div>
+    </body>
+</html>
